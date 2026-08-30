@@ -7,7 +7,6 @@ import {
   KeyboardAvoidingView,
   Platform,
   Pressable,
-  SafeAreaView,
   ScrollView,
   StyleSheet,
   Text,
@@ -15,6 +14,7 @@ import {
   View,
   useWindowDimensions,
 } from 'react-native';
+import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 
 type Category = 'Work' | 'Family' | 'Social' | 'Self' | 'Other';
 type TabKey = 'dashboard' | 'history';
@@ -98,6 +98,7 @@ function buildWeeklyBuckets(entries: LieEntry[]) {
     const iso = date.toISOString().slice(0, 10);
     const total = entries.filter((entry) => entry.happenedAt === iso).length;
     return {
+      iso,
       label: date.toLocaleDateString(undefined, { weekday: 'narrow' }),
       total,
     };
@@ -529,23 +530,26 @@ export default function App() {
 
   if (isLoading) {
     return (
-      <SafeAreaView style={styles.safeArea}>
-        <StatusBar style="light" />
-        <View style={styles.centeredLoader}>
-          <ActivityIndicator size="large" color="#60A5FA" />
-        </View>
-      </SafeAreaView>
+      <SafeAreaProvider>
+        <SafeAreaView style={styles.safeArea}>
+          <StatusBar style="light" />
+          <View style={styles.centeredLoader}>
+            <ActivityIndicator size="large" color="#60A5FA" />
+          </View>
+        </SafeAreaView>
+      </SafeAreaProvider>
     );
   }
 
   return (
-    <SafeAreaView style={styles.safeArea}>
-      <StatusBar style="light" />
-      <KeyboardAvoidingView
-        style={styles.keyboard}
-        behavior={Platform.select({ ios: 'padding', default: undefined })}
-      >
-        <ScrollView style={styles.scroll} contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
+    <SafeAreaProvider>
+      <SafeAreaView style={styles.safeArea}>
+        <StatusBar style="light" />
+        <KeyboardAvoidingView
+          style={styles.keyboard}
+          behavior={Platform.select({ ios: 'padding', default: undefined })}
+        >
+          <ScrollView style={styles.scroll} contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
           <View style={styles.heroCard}>
             <Text style={styles.eyebrow}>rebuilt for 2026</Text>
             <Text style={styles.title}>iLie</Text>
@@ -667,7 +671,7 @@ export default function App() {
                   </Text>
                   <View style={styles.chartRow}>
                     {weeklyBuckets.map((bucket) => (
-                      <View key={bucket.label + bucket.total} style={styles.chartColumn}>
+                      <View key={bucket.iso} style={styles.chartColumn}>
                         <Text style={styles.chartValue}>{bucket.total}</Text>
                         <View style={styles.chartTrack}>
                           <View
@@ -728,8 +732,9 @@ export default function App() {
               </View>
             </View>
           )}
-        </ScrollView>
-      </KeyboardAvoidingView>
-    </SafeAreaView>
+          </ScrollView>
+        </KeyboardAvoidingView>
+      </SafeAreaView>
+    </SafeAreaProvider>
   );
 }

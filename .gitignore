@@ -56,3 +56,6 @@ fastlane/screenshots
 vscode
 .vscode/
 *.vscode*
+# Expo
+.expo/
+dist/

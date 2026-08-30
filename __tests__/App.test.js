@@ -2,7 +2,7 @@ const renderer = require('react-test-renderer');
 const { act } = renderer;
 
 jest.mock('@react-native-async-storage/async-storage', () =>
-  require('@react-native-async-storage/async-storage/jest/async-storage-mock')
+  require('@react-native-async-storage/async-storage/jest')
 );
 
 const App = require('../App').default;
