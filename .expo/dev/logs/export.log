@@ -1,0 +1,6 @@
+{"_e":"root:init","_t":1788057998222,"format":"v0-jsonl","version":"57.0.20"}
+{"_e":"env:mode","_t":1788057998425,"nodeEnv":"production","babelEnv":"production","mode":"production"}
+{"_e":"env:load","_t":1788057998430,"mode":"production","files":[],"env":{}}
+{"_e":"devserver:start","_t":1788057998463,"mode":"production","web":true,"baseUrl":"","asyncRoutes":false,"routerRoot":"../../../src/app","serverComponents":false,"serverActions":false,"serverRendering":false,"apiRoutes":false,"exporting":true}
+{"_e":"metro:config","_t":1788057998853,"serverRoot":"../../..","projectRoot":"../../..","exporting":true,"flags":{"autolinkingModuleResolution":false,"serverActions":false,"serverComponents":false,"reactCompiler":false,"optimizeGraph":false,"treeshaking":false,"logbox":false}}
+{"_e":"metro:instantiate","_t":1788057999034,"atlas":false,"workers":3,"host":null,"port":null}

@@ -23,7 +23,8 @@
     "jest": "^30.5.0",
     "jest-expo": "^57.0.5",
     "react-test-renderer": "19.2.3",
-    "typescript": "~6.0.3"
+    "typescript": "~6.0.3",
+    "babel-preset-expo": "^57.0.9"
   },
   "jest": {
     "preset": "jest-expo"
