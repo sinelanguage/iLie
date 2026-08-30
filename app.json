@@ -1,4 +1,21 @@
 {
-  "name": "ilie",
-  "displayName": "iLie"
+  "expo": {
+    "name": "iLie",
+    "slug": "ilie",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "dark",
+    "newArchEnabled": true,
+    "scheme": "ilie",
+    "ios": {
+      "supportsTablet": true
+    },
+    "android": {
+      "edgeToEdgeEnabled": true,
+      "predictiveBackGestureEnabled": false
+    },
+    "experiments": {
+      "typedRoutes": false
+    }
+  }
 }
